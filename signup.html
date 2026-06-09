@@ -1,7 +1,6 @@
-
-<!-- /* =========================================================
-   SIGN UP PAGE - PEAKRIDE CYCLING CLUB
-========================================================= */ -->
+<!-- =========================================================
+    PEAKRIDE CYCLING CLUB - SIGN UP PAGE
+========================================================= -->
 
 <!DOCTYPE html>
 <html lang="en">
@@ -9,7 +8,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Sign Up - PeakRide</title>
 
     <!-- Main stylesheet -->
@@ -18,56 +16,151 @@
 
 <body class="auth-body">
 
-    <!-- =====================================================
-         AUTH CONTAINER
-    ====================================================== -->
-    <div class="auth-container">
+<!-- =========================================================
+     SIGNUP CONTAINER
+========================================================= -->
+<div class="auth-container">
 
-        <!-- =================================================
-             SIGN UP BOX
-        ================================================== -->
-        <div class="auth-box">
+    <div class="auth-box">
 
-            <!-- Title -->
-            <h2>Create Account</h2>
+        <h2>Create Account</h2>
 
-            <!-- Subtitle / description -->
-            <p class="subtitle">
-                Join PeakRide to track your progress and join training sessions
-            </p>
+        <p class="subtitle">
+            Join PeakRide to track your progress and join training sessions
+        </p>
 
-            <!-- Sign up form -->
-            <form>
+        <!-- ================= SIGNUP FORM ================= -->
+        <form id="signupForm" novalidate>
 
-                <!-- Full name input -->
-                <input type="text" placeholder="Full Name" required>
+            <!-- NAME -->
+            <div class="form-group">
+                <input type="text" id="fullname" placeholder="Full Name" required>
+                <span class="error" id="nameError"></span>
+            </div>
 
-                <!-- Email input -->
-                <input type="email" placeholder="Email" required>
+            <!-- EMAIL -->
+            <div class="form-group">
+                <input type="email" id="email" placeholder="Email" required>
+                <span class="error" id="emailError"></span>
+            </div>
 
-                <!-- Password input -->
-                <input type="password" placeholder="Password" required>
+            <!-- PASSWORD -->
+            <div class="form-group">
+                <input type="password" id="password" placeholder="Password" required>
+                <span class="error" id="passwordError"></span>
+            </div>
 
-                <!-- Confirm password input -->
-                <input type="password" placeholder="Confirm Password" required>
+            <!-- CONFIRM PASSWORD -->
+            <div class="form-group">
+                <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+                <span class="error" id="confirmError"></span>
+            </div>
 
-                <!-- Submit button -->
-                <button type="submit" class="auth-btn">
-                    Sign Up
-                </button>
+            <button type="submit" class="auth-btn">
+                Sign Up
+            </button>
 
-            </form>
+        </form>
 
-            <!-- Login redirect -->
-            <p class="auth-text">
-                Already have an account?
-                <a href="login.html">Login</a>
-            </p>
-
-        </div>
+        <!-- LOGIN REDIRECT -->
+        <p class="auth-text">
+            Already have an account?
+            <a href="login.html">Login</a>
+        </p>
 
     </div>
 
-</body>
+</div>
 
+<!-- =========================================================
+     SIGNUP VALIDATION SCRIPT
+========================================================= -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const form = document.getElementById("signupForm");
+
+    const fullname = document.getElementById("fullname");
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirmPassword");
+
+    const nameError = document.getElementById("nameError");
+    const emailError = document.getElementById("emailError");
+    const passwordError = document.getElementById("passwordError");
+    const confirmError = document.getElementById("confirmError");
+
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        let isValid = true;
+
+        // reset errors
+        nameError.textContent = "";
+        emailError.textContent = "";
+        passwordError.textContent = "";
+        confirmError.textContent = "";
+
+        fullname.classList.remove("input-error", "input-success");
+        email.classList.remove("input-error", "input-success");
+        password.classList.remove("input-error", "input-success");
+        confirmPassword.classList.remove("input-error", "input-success");
+
+        // ================= NAME VALIDATION =================
+        if (fullname.value.trim().length < 3) {
+            nameError.textContent = "Name must be at least 3 characters.";
+            fullname.classList.add("input-error");
+            isValid = false;
+        } else {
+            fullname.classList.add("input-success");
+        }
+
+        // ================= EMAIL VALIDATION =================
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailRegex.test(email.value.trim())) {
+            emailError.textContent = "Please enter a valid email address.";
+            email.classList.add("input-error");
+            isValid = false;
+        } else {
+            email.classList.add("input-success");
+        }
+
+        // ================= PASSWORD VALIDATION =================
+        const passwordRegex = /^(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+        if (!passwordRegex.test(password.value)) {
+            passwordError.textContent =
+                "Min 8 chars, 1 uppercase letter, 1 number.";
+            password.classList.add("input-error");
+            isValid = false;
+        } else {
+            password.classList.add("input-success");
+        }
+
+        // ================= CONFIRM PASSWORD =================
+        if (password.value !== confirmPassword.value) {
+            confirmError.textContent = "Passwords do not match.";
+            confirmPassword.classList.add("input-error");
+            isValid = false;
+        } else {
+            confirmPassword.classList.add("input-success");
+        }
+
+        // ================= SUCCESS =================
+        if (isValid) {
+            alert("Welcome to PeakRide 🚴‍♂️");
+
+            form.reset();
+
+            document.querySelectorAll("#signupForm input").forEach(input => {
+                input.classList.remove("input-success");
+            });
+        }
+    });
+
+});
+</script>
+
+</body>
 </html>

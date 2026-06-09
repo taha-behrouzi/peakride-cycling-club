@@ -1,6 +1,5 @@
-
 /* =========================================================
-   RESET & BASE STYLES
+   BASE RESET
 ========================================================= */
 
 * {
@@ -21,17 +20,14 @@ body {
     overflow-x: hidden;
 }
 
-/* Prevent layout breaking from images */
+/* Image safety */
 img {
     max-width: 100%;
     height: auto;
     display: block;
 }
 
-/* =========================================================
-   GLOBAL LINKS RESET
-========================================================= */
-
+/* Links reset */
 a {
     text-decoration: none;
     color: inherit;
@@ -67,7 +63,6 @@ a {
     margin-bottom: 20px;
 }
 
-/* Hero background image */
 .hero-img {
     position: absolute;
     inset: 0;
@@ -84,7 +79,7 @@ a {
 }
 
 /* =========================================================
-   BUTTONS
+   BUTTON SYSTEM
 ========================================================= */
 
 .join-btn {
@@ -93,7 +88,6 @@ a {
     border-radius: 12px;
     background: #00c853;
     color: white;
-
     cursor: pointer;
     transition: 0.25s ease;
 }
@@ -104,7 +98,7 @@ a {
 }
 
 /* =========================================================
-   SECTIONS
+   SECTION SYSTEM
 ========================================================= */
 
 .section {
@@ -119,18 +113,25 @@ a {
 }
 
 /* =========================================================
-   TEXT BLOCKS
+   TYPOGRAPHY BLOCKS
 ========================================================= */
 
 .about-text {
-    max-width: 70ch;
-    margin: 0 auto 40px auto;
+    max-width: 750px;
+    margin: 0 auto 60px auto;
+    color: #bbb;
+    padding: 0 10px;
+}
+
+.text {
+    max-width: 750px;
+    margin: auto;
     color: #bbb;
     padding: 0 10px;
 }
 
 /* =========================================================
-   GRID SYSTEM (SERVICES / COACHES / STATS)
+   GRID SYSTEM
 ========================================================= */
 
 .grid,
@@ -145,7 +146,7 @@ a {
 }
 
 /* =========================================================
-   CARDS
+   CARD SYSTEM
 ========================================================= */
 
 .card {
@@ -153,9 +154,7 @@ a {
     padding: 18px;
     border-radius: 14px;
     border: 1px solid #2a2a2a;
-
     transition: 0.25s ease;
-    color: inherit;
 }
 
 .card:hover {
@@ -163,7 +162,6 @@ a {
     border-color: #00e676;
 }
 
-/* Coach image inside cards */
 .coach-img {
     width: 100%;
     height: 180px;
@@ -173,21 +171,7 @@ a {
 }
 
 /* =========================================================
-   IMAGE PLACEHOLDER (FALLBACK)
-========================================================= */
-
-.img-placeholder {
-    height: 120px;
-    background: #2a2a2a;
-    display: grid;
-    place-items: center;
-    border-radius: 10px;
-    margin-bottom: 10px;
-    color: #777;
-}
-
-/* =========================================================
-   CONTACT SECTION
+   CONTACT
 ========================================================= */
 
 .contact-box {
@@ -210,34 +194,7 @@ footer {
 }
 
 /* =========================================================
-   MOBILE RESPONSIVE (GLOBAL)
-========================================================= */
-
-@media (max-width: 480px) {
-
-    html {
-        font-size: 14px;
-    }
-
-    .join-btn {
-        width: 100%;
-    }
-
-    .card {
-        padding: 14px;
-    }
-
-    .section {
-        padding: 50px 14px;
-    }
-
-    .hero {
-        padding: 30px 15px;
-    }
-}
-
-/* =========================================================
-   AUTH (LOGIN / SIGNUP)
+   AUTH SYSTEM
 ========================================================= */
 
 .auth-body {
@@ -302,6 +259,10 @@ footer {
     transform: scale(1.01);
 }
 
+/* =========================================================
+   BUTTON AUTH
+========================================================= */
+
 .auth-btn {
     width: 100%;
     padding: 12px;
@@ -315,7 +276,6 @@ footer {
 
     font-weight: bold;
     cursor: pointer;
-
     transition: 0.25s ease;
 }
 
@@ -335,7 +295,7 @@ footer {
 }
 
 /* =========================================================
-   COACH PROFILE PAGE
+   PROFILE
 ========================================================= */
 
 .profile-header {
@@ -351,30 +311,17 @@ footer {
     text-align: left;
 }
 
-/* Profile avatar (fixed + corrected) */
 .profile-avatar {
     width: 130px;
     height: 130px;
     border-radius: 50%;
-
     object-fit: cover;
-    object-position: center;
-
-    display: block;
-    flex-shrink: 0;
 }
 
-.profile-info h1 {
-    font-size: clamp(1.6rem, 3vw, 2.5rem);
-    margin-bottom: 5px;
-}
+/* =========================================================
+   BADGES & TIMELINE
+========================================================= */
 
-.role {
-    color: #aaa;
-    margin-bottom: 15px;
-}
-
-/* Badges */
 .badges {
     display: flex;
     flex-wrap: wrap;
@@ -390,14 +337,6 @@ footer {
     color: #00e676;
 }
 
-/* Text block */
-.text {
-    max-width: 750px;
-    margin: auto;
-    color: #bbb;
-}
-
-/* Timeline */
 .timeline {
     max-width: 700px;
     margin: auto;
@@ -418,16 +357,76 @@ footer {
     margin-bottom: 5px;
 }
 
-/* Coach responsive layout */
-@media (max-width: 600px) {
+/* =========================================================
+   FORM VALIDATION
+========================================================= */
+
+.error {
+    display: block;
+    font-size: 12.5px;
+    color: #ff4d4d;
+
+    margin-top: 6px;
+    margin-bottom: 10px;
+
+    text-align: left;
+    min-height: 16px;
+
+    transition: 0.2s ease;
+}
+
+.error:empty {
+    margin: 0;
+    min-height: 0;
+}
+
+.input-success {
+    border: 1px solid #00e676 !important;
+}
+
+.input-error {
+    border: 1px solid #ff5252 !important;
+}
+
+/* =========================================================
+   RESPONSIVE (MOBILE FIRST CLEAN VERSION)
+========================================================= */
+
+@media (max-width: 1024px) {
+    .grid,
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .grid,
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
 
     .profile-header {
-        text-align: center;
         flex-direction: column;
-        padding: 30px 15px;
+        text-align: center;
     }
 
     .badges {
         justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    html { font-size: 14px; }
+
+    .join-btn {
+        width: 100%;
+    }
+
+    .section {
+        padding: 40px 14px;
+    }
+
+    .card {
+        padding: 14px;
     }
 }

@@ -1,7 +1,6 @@
-<!-- 
-/* =========================================================
-   LOGIN PAGE - PEAKRIDE CYCLING CLUB
-========================================================= */ -->
+<!-- =========================================================
+    PEAKRIDE CYCLING CLUB - LOGIN PAGE
+========================================================= -->
 
 <!DOCTYPE html>
 <html lang="en">
@@ -9,7 +8,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Login - PeakRide</title>
 
     <!-- Main stylesheet -->
@@ -18,50 +16,111 @@
 
 <body class="auth-body">
 
-    <!-- =====================================================
-         AUTH CONTAINER
-    ====================================================== -->
-    <div class="auth-container">
+<!-- =========================================================
+     LOGIN CONTAINER
+========================================================= -->
+<div class="auth-container">
 
-        <!-- =================================================
-             LOGIN BOX
-        ================================================== -->
-        <div class="auth-box">
+    <div class="auth-box">
 
-            <!-- Title -->
-            <h2>Welcome Back</h2>
+        <h2>Welcome Back</h2>
 
-            <!-- Subtitle / description -->
-            <p class="subtitle">
-                Login to access your training dashboard and cycling programs
-            </p>
+        <p class="subtitle">
+            Login to access your training dashboard
+        </p>
 
-            <!-- Login form -->
-            <form>
+        <!-- ================= LOGIN FORM ================= -->
+        <form id="loginForm" novalidate>
 
-                <!-- Email input -->
-                <input type="email" placeholder="Email" required>
+            <!-- EMAIL FIELD -->
+            <div class="form-group">
+                <input type="email" id="email" placeholder="Email" required>
+                <span class="error" id="emailError"></span>
+            </div>
 
-                <!-- Password input -->
-                <input type="password" placeholder="Password" required>
+            <!-- PASSWORD FIELD -->
+            <div class="form-group">
+                <input type="password" id="password" placeholder="Password" required>
+                <span class="error" id="passwordError"></span>
+            </div>
 
-                <!-- Submit button -->
-                <button type="submit" class="auth-btn">
-                    Login
-                </button>
+            <!-- SUBMIT BUTTON -->
+            <button type="submit" class="auth-btn">
+                Login
+            </button>
 
-            </form>
+        </form>
 
-            <!-- Signup redirect -->
-            <p class="auth-text">
-                Don’t have an account?
-                <a href="signup.html">Create one</a>
-            </p>
-
-        </div>
+        <!-- SIGNUP REDIRECT -->
+        <p class="auth-text">
+            Don’t have an account?
+            <a href="signup.html">Create one</a>
+        </p>
 
     </div>
 
-</body>
+</div>
 
+<!-- =========================================================
+     LOGIN VALIDATION SCRIPT
+========================================================= -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const form = document.getElementById("loginForm");
+
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+
+    const emailError = document.getElementById("emailError");
+    const passwordError = document.getElementById("passwordError");
+
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        let isValid = true;
+
+        // reset UI state
+        emailError.textContent = "";
+        passwordError.textContent = "";
+
+        email.classList.remove("input-error", "input-success");
+        password.classList.remove("input-error", "input-success");
+
+        // ================= EMAIL VALIDATION =================
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailRegex.test(email.value.trim())) {
+            emailError.textContent = "Please enter a valid email address.";
+            email.classList.add("input-error");
+            isValid = false;
+        } else {
+            email.classList.add("input-success");
+        }
+
+        // ================= PASSWORD VALIDATION =================
+        if (password.value.trim().length < 8) {
+            passwordError.textContent = "Password must be at least 8 characters.";
+            password.classList.add("input-error");
+            isValid = false;
+        } else {
+            password.classList.add("input-success");
+        }
+
+        // ================= SUCCESS =================
+        if (isValid) {
+            alert("Login successful 🚴‍♂️");
+
+            form.reset();
+
+            document.querySelectorAll("#loginForm input").forEach(input => {
+                input.classList.remove("input-success");
+            });
+        }
+    });
+
+});
+</script>
+
+</body>
 </html>
